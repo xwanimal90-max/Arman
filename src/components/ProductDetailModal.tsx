@@ -4,7 +4,8 @@ import { formatIqd, getNameByLang } from '../i18n/format';
 import type { TranslationDictionary } from '../i18n/translations';
 import type { Category, Language, Product } from '../types/grocery';
 import { isProductInStock } from '../utils/adminLogic';
-import { triggerSyncedBasketBounce } from '../utils/flyToBasket';
+import { useFlyToBasket } from '../context/FlyToBasketContext';
+import { resolveProductFallbackPhotoUrl } from '../utils/productFallbackMedia';
 import { ProductMediaImage } from './ProductMediaImage';
 
 interface ProductDetailModalProps {
@@ -32,6 +33,8 @@ export function ProductDetailModal({
   onIncrement,
   onDecrement,
 }: ProductDetailModalProps) {
+  const { triggerFly } = useFlyToBasket();
+
   useEffect(() => {
     if (!product) return;
     const handleKey = (event: KeyboardEvent) => {
@@ -46,6 +49,9 @@ export function ProductDetailModal({
   const name = getNameByLang(product, language);
   const unitSavings = Math.max(0, product.marketPrice - product.ourPrice);
   const inStock = isProductInStock(product);
+  const flyImageUrl =
+    product.imageUrl?.trim() ||
+    resolveProductFallbackPhotoUrl(product, categories);
 
   return (
     <div
@@ -159,9 +165,9 @@ export function ProductDetailModal({
             ) : quantity === 0 ? (
               <button
                 type="button"
-                onClick={() => {
+                onClick={(event) => {
                   onIncrement(product);
-                  window.requestAnimationFrame(() => triggerSyncedBasketBounce());
+                  triggerFly(event.currentTarget, flyImageUrl);
                 }}
                 className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-5 text-sm font-semibold text-[var(--brand-primary-fg)] transition-transform duration-100 hover:opacity-92 active:scale-95"
               >
@@ -183,9 +189,9 @@ export function ProductDetailModal({
                 </span>
                 <button
                   type="button"
-                  onClick={() => {
+                  onClick={(event) => {
                     onIncrement(product);
-                    triggerSyncedBasketBounce();
+                    triggerFly(event.currentTarget, flyImageUrl);
                   }}
                   aria-label={t.product.increaseQty}
                   className="flex h-12 w-12 items-center justify-center rounded-xl text-[var(--brand-primary)] hover:bg-[#DFEDE5] active:scale-95"

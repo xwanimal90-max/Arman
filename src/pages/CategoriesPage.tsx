@@ -17,7 +17,7 @@ import {
   isProductInStock,
   matchesProductSectionFlag,
 } from '../utils/adminLogic';
-import { triggerFlyToBasket } from '../utils/flyToBasket';
+import { useFlyToBasket } from '../context/FlyToBasketContext';
 import { resolveProductFallbackPhotoUrl } from '../utils/productFallbackMedia';
 import { matchesProductSearch } from '../utils/supermarketLogic';
 
@@ -62,6 +62,7 @@ function CompactCategoryProductCard({
   onIncrement,
   onOpenDetail,
 }: CompactCategoryProductCardProps) {
+  const { triggerFly } = useFlyToBasket();
   const [popTick, setPopTick] = useState(0);
   const mediaBoxRef = useRef<HTMLDivElement | null>(null);
   const prevQtyRef = useRef(quantity);
@@ -87,10 +88,7 @@ function CompactCategoryProductCard({
 
   const handleAddTap = (event: MouseEvent<HTMLButtonElement>) => {
     onIncrement(product);
-    triggerFlyToBasket({
-      sourceEl: mediaBoxRef.current ?? event.currentTarget,
-      imageUrl: flyImageUrl,
-    });
+    triggerFly(mediaBoxRef.current ?? event.currentTarget, flyImageUrl);
   };
 
   return (

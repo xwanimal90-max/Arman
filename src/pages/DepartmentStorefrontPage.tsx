@@ -28,7 +28,7 @@ import {
   getDepartmentFallbackSvgDataUri,
   getDepartmentLabel,
 } from '../utils/departmentsLogic';
-import { triggerFlyToBasket } from '../utils/flyToBasket';
+import { useFlyToBasket } from '../context/FlyToBasketContext';
 import {
   buildForYouFeed,
   computePreviouslyOrderedMap,
@@ -75,6 +75,7 @@ export function DepartmentStorefrontPage({
   onOpenGrocery,
   onOpenHub,
 }: DepartmentStorefrontPageProps) {
+  const { triggerFly } = useFlyToBasket();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>('all');
   const [imgFailed, setImgFailed] = useState(false);
@@ -141,24 +142,22 @@ export function DepartmentStorefrontPage({
 
   const handleConfirmOptions = (
     product: Product,
-    selection: ConfirmedProductOptions
+    selection: ConfirmedProductOptions,
+    confirmButtonEl: HTMLElement | null
   ) => {
-    const sourceEl = optionsTarget?.sourceEl ?? null;
+    const launchEl = confirmButtonEl ?? optionsTarget?.sourceEl ?? null;
+    const flyImageUrl =
+      product.imageUrl?.trim() ||
+      resolveProductFallbackPhotoUrl(product, categories);
+
+    // Capture launch button coordinates BEFORE unmounting the sheet
+    triggerFly(launchEl, flyImageUrl);
+
     onAddWithOptions(product, {
       ...selection,
       quantityDelta: 1,
     });
     setOptionsTarget(null);
-
-    const flyImageUrl =
-      product.imageUrl?.trim() ||
-      resolveProductFallbackPhotoUrl(product, categories);
-    if (sourceEl) {
-      triggerFlyToBasket({
-        sourceEl,
-        imageUrl: flyImageUrl,
-      });
-    }
   };
 
   const renderProductCard = (product: Product) => (

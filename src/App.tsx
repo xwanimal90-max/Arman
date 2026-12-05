@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { CustomerApp } from './CustomerApp';
+import { FlyToBasketProvider } from './context/FlyToBasketContext';
 import { APP_NAVIGATE_EVENT } from './utils/secretAdminUnlock';
 
 const AdminApp = lazy(() => import('./admin/AdminApp'));
@@ -37,5 +38,9 @@ export default function App() {
     );
   }
 
-  return <CustomerApp />;
+  return (
+    <FlyToBasketProvider>
+      <CustomerApp />
+    </FlyToBasketProvider>
+  );
 }

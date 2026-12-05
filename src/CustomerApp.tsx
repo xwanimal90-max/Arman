@@ -5,7 +5,7 @@ import {
   DeliveredThankYouModal,
   type DeliveredThankYouPayload,
 } from './components/DeliveredThankYouModal';
-import { FloatingCartBar } from './components/FloatingCartBar';
+import { FloatingBasketFAB } from './components/FloatingBasketFAB';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import {
@@ -833,6 +833,14 @@ function CustomerAppShell({
         onIncrement={cart.increment}
         onDecrement={cart.decrement}
       />
+
+      <FloatingBasketFAB
+        t={t}
+        activeDepartment={activeDepartment}
+        isCartOpen={isCartOpen}
+        isCheckoutOpen={Boolean(confirmedOrder)}
+        onOpenCart={handleOpenCart}
+      />
     </>
   );
 
@@ -902,10 +910,6 @@ function CustomerAppShell({
               onOpenHub={handleOpenHub}
             />
           </div>
-
-          {!isCartOpen && (
-            <FloatingCartBar t={t} onOpenCart={handleOpenCart} />
-          )}
 
           {sharedModals}
         </div>
@@ -1089,10 +1093,6 @@ function CustomerAppShell({
         language={language}
         settings={catalog.settings}
       />
-
-      {!isCartOpen && (
-        <FloatingCartBar t={t} onOpenCart={handleOpenCart} />
-      )}
 
       <MobileBottomNav
         t={t}

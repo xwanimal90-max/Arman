@@ -63,10 +63,10 @@ h1, h2, h3, .font-display {
     transform: scale(1);
   }
   35% {
-    transform: scale(1.22);
+    transform: scale(1.24);
   }
   70% {
-    transform: scale(0.94);
+    transform: scale(0.92);
   }
   100% {
     transform: scale(1);
@@ -78,7 +78,7 @@ h1, h2, h3, .font-display {
     transform: scale(1);
   }
   45% {
-    transform: scale(1.32);
+    transform: scale(1.35);
   }
   100% {
     transform: scale(1);

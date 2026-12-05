@@ -7,7 +7,7 @@ import {
   isProductInStock,
   matchesProductSectionFlag,
 } from '../utils/adminLogic';
-import { triggerFlyToBasket } from '../utils/flyToBasket';
+import { useFlyToBasket } from '../context/FlyToBasketContext';
 import { formatOrderedBadgeText } from '../utils/forYouLogic';
 import { resolveProductFallbackPhotoUrl } from '../utils/productFallbackMedia';
 import {
@@ -44,6 +44,7 @@ export function ProductCard({
   onRequestOptions,
   onOpenDetail,
 }: ProductCardProps) {
+  const { triggerFly } = useFlyToBasket();
   const [popTick, setPopTick] = useState(0);
   const mediaBoxRef = useRef<HTMLDivElement | null>(null);
   const prevQtyRef = useRef(quantity);
@@ -75,10 +76,7 @@ export function ProductCard({
       return;
     }
     onIncrement(product);
-    triggerFlyToBasket({
-      sourceEl,
-      imageUrl: flyImageUrl,
-    });
+    triggerFly(sourceEl, flyImageUrl);
   };
 
   return (

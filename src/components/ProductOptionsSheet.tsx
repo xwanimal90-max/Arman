@@ -23,7 +23,11 @@ interface ProductOptionsSheetProps {
   product: Product | null;
   language: Language;
   onClose: () => void;
-  onConfirm: (product: Product, selection: ConfirmedProductOptions) => void;
+  onConfirm: (
+    product: Product,
+    selection: ConfirmedProductOptions,
+    confirmButtonEl: HTMLElement | null
+  ) => void;
 }
 
 const SHEET_COPY: Record<
@@ -127,7 +131,7 @@ export function ProductOptionsSheet({
     );
   };
 
-  const handleConfirm = () => {
+  const handleConfirm = (confirmButtonEl: HTMLElement | null) => {
     const label = buildSelectedOptionLabel(
       {
         selectedSize: selectedSize || undefined,
@@ -139,14 +143,18 @@ export function ProductOptionsSheet({
       language
     );
 
-    onConfirm(product, {
-      ...(selectedSize ? { selectedSize } : {}),
-      ...(selectedColor ? { selectedColor } : {}),
-      ...(selectedVariant ? { selectedVariant } : {}),
-      ...(label ? { selectedOptionLabel: label } : {}),
-      ...(selectedAddonIds.length > 0 ? { selectedAddonIds } : {}),
-      ...(kitchenNote.trim() ? { kitchenNote: kitchenNote.trim() } : {}),
-    });
+    onConfirm(
+      product,
+      {
+        ...(selectedSize ? { selectedSize } : {}),
+        ...(selectedColor ? { selectedColor } : {}),
+        ...(selectedVariant ? { selectedVariant } : {}),
+        ...(label ? { selectedOptionLabel: label } : {}),
+        ...(selectedAddonIds.length > 0 ? { selectedAddonIds } : {}),
+        ...(kitchenNote.trim() ? { kitchenNote: kitchenNote.trim() } : {}),
+      },
+      confirmButtonEl
+    );
   };
 
   const sheetNode = (
@@ -366,7 +374,7 @@ export function ProductOptionsSheet({
           <button
             type="button"
             data-testid="options-sheet-confirm-btn"
-            onClick={handleConfirm}
+            onClick={(event) => handleConfirm(event.currentTarget)}
             className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-green-600 px-5 text-sm font-extrabold text-white shadow-md transition-transform duration-100 hover:bg-green-700 active:scale-[0.98]"
           >
             <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />

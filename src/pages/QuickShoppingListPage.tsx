@@ -13,7 +13,7 @@ import { ProductMediaImage } from '../components/ProductMediaImage';
 import { formatIqd, getNameByLang } from '../i18n/format';
 import type { TranslationDictionary } from '../i18n/translations';
 import type { Category, Language, Product } from '../types/grocery';
-import { triggerFlyToBasket } from '../utils/flyToBasket';
+import { useFlyToBasket } from '../context/FlyToBasketContext';
 import { resolveProductFallbackPhotoUrl } from '../utils/productFallbackMedia';
 import {
   ERBIL_QUICK_STAPLES,
@@ -93,6 +93,7 @@ function QuickListProductMiniCard({
   onIncrement,
   onOpenDetail,
 }: QuickListProductMiniCardProps) {
+  const { triggerFly } = useFlyToBasket();
   const [popTick, setPopTick] = useState(0);
   const mediaBoxRef = useRef<HTMLDivElement | null>(null);
   const prevQtyRef = useRef(quantity);
@@ -115,10 +116,7 @@ function QuickListProductMiniCard({
 
   const handleAddTap = (event: MouseEvent<HTMLButtonElement>) => {
     onIncrement(product);
-    triggerFlyToBasket({
-      sourceEl: mediaBoxRef.current ?? event.currentTarget,
-      imageUrl: flyImageUrl,
-    });
+    triggerFly(mediaBoxRef.current ?? event.currentTarget, flyImageUrl);
   };
 
   return (

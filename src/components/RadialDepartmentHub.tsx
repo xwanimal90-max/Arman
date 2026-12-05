@@ -18,6 +18,7 @@ import {
   getDepartmentFallbackSvgDataUri,
   getDepartmentLabel,
 } from '../utils/departmentsLogic';
+import { TOP_HEADER_BASKET_ID } from '../utils/flyToBasket';
 import {
   createSecretTapTracker,
   navigateAppRoute,
@@ -254,6 +255,7 @@ export function RadialDepartmentHub({
 
             {/* Circular Emerald-Green Cart Button with live badge when cart > 0 */}
             <button
+              id={TOP_HEADER_BASKET_ID}
               type="button"
               data-testid="hub-cart-btn"
               aria-label={`${t.nav.cart} (${cartCount})`}
